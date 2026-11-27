@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Islamabad Air Log | Mini Environmental Monitoring Web GIS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- The map fills the whole screen; everything else floats on top of it -->
+  <div id="map" aria-label="Weather map of three Islamabad locations"></div>
+
+  <aside class="rail">
+    <div class="brand">
+      <h1>Islamabad<br />Air Log</h1>
+      <p>Live conditions at three spots around the capital, straight from Open-Meteo.</p>
+    </div>
+
+    <div id="stations" class="stations" aria-live="polite">
+      <div class="loading">Reading the sky…</div>
+    </div>
+
+    <div class="rail-foot">
+      <button id="refresh" type="button">Refresh readings</button>
+      <span id="updated">Not updated yet</span>
+    </div>
+  </aside>
+
+  <div class="legend" aria-label="Temperature colour legend">
+    <p>Marker colour = air temperature</p>
+    <div class="legend-bar">
+      <span style="background:#3b82f6"></span>
+      <span style="background:#22b8cf"></span>
+      <span style="background:#f5b82e"></span>
+      <span style="background:#f97316"></span>
+      <span style="background:#e11d48"></span>
+    </div>
+    <div class="legend-labels">
+      <span>Below 5°</span>
+      <span>5–15°</span>
+      <span>15–25°</span>
+      <span>25–35°</span>
+      <span>Above 35°</span>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
